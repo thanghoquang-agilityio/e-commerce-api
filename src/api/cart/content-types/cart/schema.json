@@ -19,6 +19,9 @@
     "quantity": {
       "type": "integer",
       "default": 1
+    },
+    "size": {
+      "type": "string"
     }
   }
 }
