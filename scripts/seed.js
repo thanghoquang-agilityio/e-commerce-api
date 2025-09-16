@@ -3,7 +3,7 @@
 const fs = require('fs-extra');
 const path = require('path');
 const mime = require('mime-types');
-const { categories, authors, articles, global, about } = require('../data/data.json');
+const { categories, authors, articles, global, about, products } = require('../data/data.json');
 
 async function seedExampleApp() {
   const shouldImportSeedData = await isFirstRun();
@@ -236,6 +236,24 @@ async function importAuthors() {
   }
 }
 
+async function importProducts() {
+  for (const product of products) {
+    const image = await checkFileExistsBeforeUpload([product.image]);
+    const imageList = await checkFileExistsBeforeUpload(product.imageList);
+
+    await createEntry({
+      model: 'product',
+      entry: {
+        ...product,
+        image,
+        imageList,
+        // Make sure it's published
+        publishedAt: Date.now(),
+      },
+    });
+  }
+}
+
 async function importSeedData() {
   // Allow read of application content types
   await setPublicPermissions({
@@ -244,6 +262,9 @@ async function importSeedData() {
     author: ['find', 'findOne'],
     global: ['find', 'findOne'],
     about: ['find', 'findOne'],
+    product: ['find', 'findOne'],
+    'product-variant': ['find', 'findOne'],
+    cart: ['find', 'findOne'],
   });
 
   // Create all entries
@@ -252,6 +273,7 @@ async function importSeedData() {
   await importArticles();
   await importGlobal();
   await importAbout();
+  await importProducts();
 }
 
 async function main() {

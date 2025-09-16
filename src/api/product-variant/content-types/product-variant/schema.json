@@ -21,16 +21,14 @@
       "type": "integer",
       "default": 0
     },
-    "stock": {
-      "type": "integer",
-      "required": false,
-      "default": 0
-    },
     "productId": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::product.product",
       "inversedBy": "productVariants"
+    },
+    "stock": {
+      "type": "string"
     }
   }
 }

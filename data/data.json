@@ -237,5 +237,43 @@
         }
       ]
     }
+  ],
+  "products": [
+    {
+      "name": "Premium Coffee Beans",
+      "description": "High-quality arabica coffee beans sourced from the mountains of Colombia. These beans offer a rich, smooth flavor with hints of chocolate and caramel. Perfect for espresso or drip coffee brewing methods.",
+      "price": 24.99,
+      "discount": 10,
+      "likes": 15,
+      "star": 5,
+      "comments": 8,
+      "brand": "Mountain Peak Coffee",
+      "image": "coffee-beans.jpg",
+      "imageList": ["coffee-beans.jpg", "coffee-art.jpg"]
+    },
+    {
+      "name": "Artisan Coffee Mug",
+      "description": "Handcrafted ceramic coffee mug with beautiful artistic design. This mug is perfect for your morning coffee ritual and makes a great gift for coffee lovers. Dishwasher and microwave safe.",
+      "price": 15.50,
+      "discount": 0,
+      "likes": 23,
+      "star": 4,
+      "comments": 12,
+      "brand": "Artisan Crafts",
+      "image": "coffee-art.jpg",
+      "imageList": ["coffee-art.jpg", "beautiful-picture.jpg"]
+    },
+    {
+      "name": "Coffee Brewing Kit",
+      "description": "Complete coffee brewing starter kit including French press, coffee grinder, measuring spoon, and premium filters. Everything you need to brew the perfect cup of coffee at home.",
+      "price": 89.99,
+      "discount": 15,
+      "likes": 45,
+      "star": 5,
+      "comments": 28,
+      "brand": "BrewMaster",
+      "image": "coffee-shadow.jpg",
+      "imageList": ["coffee-shadow.jpg", "coffee-beans.jpg", "coffee-art.jpg"]
+    }
   ]
 }
